@@ -24,8 +24,8 @@ FastAPI interactive docs at `http://localhost:8000/docs` for request schemas.
 
 ## Using the Python HTTP client
 
-`GameClient` in `client.py` keeps the room code and bearer token returned by
-game creation or joining:
+`GameClient` in `client/client.py` keeps the room code and bearer token
+returned by game creation or joining:
 
 ```python
 from client import GameClient
