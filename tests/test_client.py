@@ -49,10 +49,10 @@ class FakeAPI:
 
     def leaderboard(self) -> dict:
         self.calls.append(("leaderboard",))
-        return {"leaderboard": [
-            {"id": "p1", "username": "Irene", "score": 2},
-            {"id": "p2", "username": "Lee", "score": 2},
-            {"id": "p3", "username": "Kim", "score": 0},
+        return {"final": True, "rows": [
+            {"rank": 1, "player_id": "p1", "username": "Irene", "score": 2},
+            {"rank": 1, "player_id": "p2", "username": "Lee", "score": 2},
+            {"rank": 3, "player_id": "p3", "username": "Kim", "score": 0},
         ]}
 
     def create(self, username: str, question_count: int, max_players: int) -> None:

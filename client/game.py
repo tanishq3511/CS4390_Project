@@ -171,10 +171,12 @@ def _render(snapshot: dict, player_id: str | None, output: Callable[[str], None]
 
 
 def _standings(value: object) -> list[dict]:
-    """accept common leaderboard response envelopes without losing tie ranks."""
+    """preserve server ranking; fall back to ranking legacy response envelopes."""
     if isinstance(value, list):
         players = value
     elif isinstance(value, dict):
+        if isinstance(value.get("rows"), list):
+            return value["rows"]
         players = value.get("leaderboard", value.get("standings", value.get("players", [])))
     else:
         players = []
