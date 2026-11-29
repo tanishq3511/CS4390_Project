@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "net-001",
+    "prompt": "Which transport protocol provides a reliable ordered byte stream?",
+    "choices": {
+      "A": "TCP",
+      "B": "UDP",
+      "C": "IP",
+      "D": "ICMP"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-002",
+    "prompt": "Which transport protocol sends datagrams without built-in delivery guarantees?",
+    "choices": {
+      "A": "TCP",
+      "B": "UDP",
+      "C": "HTTP",
+      "D": "FTP"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-003",
+    "prompt": "Which protocol carries IP error reports and diagnostic messages?",
+    "choices": {
+      "A": "HTTP",
+      "B": "SMTP",
+      "C": "ICMP",
+      "D": "FTP"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-004",
+    "prompt": "What does DNS primarily translate into IP addresses?",
+    "choices": {
+      "A": "MAC addresses",
+      "B": "Port numbers",
+      "C": "Process IDs",
+      "D": "Domain names"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-005",
+    "prompt": "Which protocol is commonly used to assign IPv4 configuration automatically?",
+    "choices": {
+      "A": "DHCP",
+      "B": "FTP",
+      "C": "SSH",
+      "D": "SMTP"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-006",
+    "prompt": "Which protocol resolves an IPv4 address to a local Ethernet MAC address?",
+    "choices": {
+      "A": "DNS",
+      "B": "ARP",
+      "C": "TCP",
+      "D": "HTTP"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-007",
+    "prompt": "Which protocol provides encrypted remote terminal access?",
+    "choices": {
+      "A": "Telnet",
+      "B": "FTP",
+      "C": "SSH",
+      "D": "TFTP"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-008",
+    "prompt": "Which protocol is primarily used to transfer email between mail servers?",
+    "choices": {
+      "A": "IMAP",
+      "B": "POP3",
+      "C": "ARP",
+      "D": "SMTP"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-009",
+    "prompt": "Which email protocol supports synchronizing mailboxes on a server?",
+    "choices": {
+      "A": "IMAP",
+      "B": "SMTP",
+      "C": "ICMP",
+      "D": "DHCP"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-010",
+    "prompt": "Which protocol commonly retrieves email by downloading messages from a mail server?",
+    "choices": {
+      "A": "ARP",
+      "B": "POP3",
+      "C": "BGP",
+      "D": "NTP"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-011",
+    "prompt": "Which protocol synchronizes clocks over a network?",
+    "choices": {
+      "A": "FTP",
+      "B": "SMTP",
+      "C": "NTP",
+      "D": "ARP"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-012",
+    "prompt": "Which protocol transfers web resources using methods such as GET?",
+    "choices": {
+      "A": "ARP",
+      "B": "ICMP",
+      "C": "DHCP",
+      "D": "HTTP"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-013",
+    "prompt": "What protects HTTP traffic in HTTPS?",
+    "choices": {
+      "A": "TLS",
+      "B": "ARP",
+      "C": "NAT",
+      "D": "DHCP"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-014",
+    "prompt": "Which protocol is an unencrypted remote terminal protocol?",
+    "choices": {
+      "A": "SSH",
+      "B": "Telnet",
+      "C": "HTTPS",
+      "D": "SFTP"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-015",
+    "prompt": "Which file transfer protocol uses UDP and has a simple design?",
+    "choices": {
+      "A": "FTP",
+      "B": "SFTP",
+      "C": "TFTP",
+      "D": "SCP"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-016",
+    "prompt": "Which protocol uses separate control and data connections in its traditional design?",
+    "choices": {
+      "A": "DNS",
+      "B": "NTP",
+      "C": "ARP",
+      "D": "FTP"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-017",
+    "prompt": "Which routing protocol exchanges routes between autonomous systems?",
+    "choices": {
+      "A": "BGP",
+      "B": "ARP",
+      "C": "HTTP",
+      "D": "DHCP"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-018",
+    "prompt": "Which routing protocol uses link-state information within an autonomous system?",
+    "choices": {
+      "A": "BGP",
+      "B": "OSPF",
+      "C": "SMTP",
+      "D": "FTP"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-019",
+    "prompt": "Which routing protocol uses hop count as its primary metric?",
+    "choices": {
+      "A": "OSPF",
+      "B": "BGP",
+      "C": "RIP",
+      "D": "HTTP"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-020",
+    "prompt": "Which protocol commonly manages and monitors network devices?",
+    "choices": {
+      "A": "SMTP",
+      "B": "FTP",
+      "C": "POP3",
+      "D": "SNMP"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-021",
+    "prompt": "How many bits are in an IPv4 address?",
+    "choices": {
+      "A": "32",
+      "B": "16",
+      "C": "64",
+      "D": "128"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-022",
+    "prompt": "How many bits are in an IPv6 address?",
+    "choices": {
+      "A": "32",
+      "B": "128",
+      "C": "48",
+      "D": "64"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-023",
+    "prompt": "How many bits are in a typical Ethernet MAC address?",
+    "choices": {
+      "A": "16",
+      "B": "32",
+      "C": "48",
+      "D": "128"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-024",
+    "prompt": "How many bits are in a TCP or UDP port number?",
+    "choices": {
+      "A": "8",
+      "B": "32",
+      "C": "64",
+      "D": "16"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-025",
+    "prompt": "How many bits are in one octet?",
+    "choices": {
+      "A": "8",
+      "B": "4",
+      "C": "16",
+      "D": "32"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-026",
+    "prompt": "Which notation represents the IPv4 loopback address commonly used for localhost?",
+    "choices": {
+      "A": "0.0.0.0",
+      "B": "127.0.0.1",
+      "C": "255.255.255.255",
+      "D": "192.0.2.1"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-027",
+    "prompt": "Which IPv6 address is the loopback address?",
+    "choices": {
+      "A": "::",
+      "B": "ff02::1",
+      "C": "::1",
+      "D": "2001:db8::1"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-028",
+    "prompt": "Which IPv4 block is reserved for private addressing?",
+    "choices": {
+      "A": "8.0.0.0/8",
+      "B": "11.0.0.0/8",
+      "C": "1.0.0.0/8",
+      "D": "10.0.0.0/8"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-029",
+    "prompt": "Which subnet mask corresponds to IPv4 prefix /24?",
+    "choices": {
+      "A": "255.255.255.0",
+      "B": "255.255.0.0",
+      "C": "255.0.0.0",
+      "D": "255.255.255.128"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-030",
+    "prompt": "How many total IPv4 addresses are in a /24 block?",
+    "choices": {
+      "A": "24",
+      "B": "256",
+      "C": "128",
+      "D": "254"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-031",
+    "prompt": "How many total IPv4 addresses are in a /30 block?",
+    "choices": {
+      "A": "2",
+      "B": "8",
+      "C": "4",
+      "D": "30"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-032",
+    "prompt": "How many bits identify the host portion of an IPv4 /24 address?",
+    "choices": {
+      "A": "24",
+      "B": "16",
+      "C": "32",
+      "D": "8"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-033",
+    "prompt": "Which IPv4 address is the limited broadcast address?",
+    "choices": {
+      "A": "255.255.255.255",
+      "B": "127.0.0.1",
+      "C": "0.0.0.0",
+      "D": "192.0.2.1"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-034",
+    "prompt": "Which IPv4 block is reserved for link-local addressing?",
+    "choices": {
+      "A": "10.0.0.0/8",
+      "B": "169.254.0.0/16",
+      "C": "127.0.0.0/8",
+      "D": "224.0.0.0/4"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-035",
+    "prompt": "Which IP version uses hexadecimal groups separated by colons?",
+    "choices": {
+      "A": "IPv4",
+      "B": "Both versions",
+      "C": "IPv6",
+      "D": "Neither version"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-036",
+    "prompt": "What does a subnet prefix length describe?",
+    "choices": {
+      "A": "Number of routers",
+      "B": "Number of open ports",
+      "C": "Number of DNS servers",
+      "D": "Number of network prefix bits"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-037",
+    "prompt": "Which DNS record type maps a name to an IPv4 address?",
+    "choices": {
+      "A": "A",
+      "B": "AAAA",
+      "C": "MX",
+      "D": "TXT"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-038",
+    "prompt": "Which DNS record type maps a name to an IPv6 address?",
+    "choices": {
+      "A": "A",
+      "B": "AAAA",
+      "C": "MX",
+      "D": "NS"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-039",
+    "prompt": "Which DNS record type identifies a mail exchanger?",
+    "choices": {
+      "A": "A",
+      "B": "AAAA",
+      "C": "MX",
+      "D": "PTR"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-040",
+    "prompt": "Which DNS record type creates an alias to another domain name?",
+    "choices": {
+      "A": "MX",
+      "B": "TXT",
+      "C": "PTR",
+      "D": "CNAME"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-041",
+    "prompt": "Which DNS record type is used for reverse address lookup?",
+    "choices": {
+      "A": "PTR",
+      "B": "A",
+      "C": "AAAA",
+      "D": "MX"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-042",
+    "prompt": "Which DNS record type identifies an authoritative name server?",
+    "choices": {
+      "A": "MX",
+      "B": "NS",
+      "C": "CNAME",
+      "D": "PTR"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-043",
+    "prompt": "What does a DNS record's TTL limit?",
+    "choices": {
+      "A": "Maximum packet size",
+      "B": "Number of mailboxes",
+      "C": "How long it may be cached",
+      "D": "Number of TCP ports"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-044",
+    "prompt": "What does a recursive DNS resolver do for a client?",
+    "choices": {
+      "A": "Assigns a MAC address",
+      "B": "Encrypts every packet",
+      "C": "Replaces the default gateway",
+      "D": "Pursues the name lookup and returns a result"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-045",
+    "prompt": "What does an authoritative DNS server provide?",
+    "choices": {
+      "A": "Answers for zones it serves",
+      "B": "IP addresses for DHCP leases",
+      "C": "TCP retransmission timers",
+      "D": "Ethernet collision detection"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-046",
+    "prompt": "Which transport protocol is commonly used for ordinary small DNS queries?",
+    "choices": {
+      "A": "ICMP",
+      "B": "UDP",
+      "C": "ARP",
+      "D": "Ethernet"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-047",
+    "prompt": "Which OSI layer is responsible for routing packets between networks?",
+    "choices": {
+      "A": "Physical",
+      "B": "Data link",
+      "C": "Network",
+      "D": "Session"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-048",
+    "prompt": "Which OSI layer transmits raw bits over a medium?",
+    "choices": {
+      "A": "Transport",
+      "B": "Network",
+      "C": "Application",
+      "D": "Physical"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-049",
+    "prompt": "Which OSI layer contains Ethernet framing?",
+    "choices": {
+      "A": "Data link",
+      "B": "Network",
+      "C": "Session",
+      "D": "Presentation"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-050",
+    "prompt": "Which OSI layer contains TCP and UDP?",
+    "choices": {
+      "A": "Physical",
+      "B": "Transport",
+      "C": "Data link",
+      "D": "Presentation"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-051",
+    "prompt": "At which OSI layer does HTTP operate?",
+    "choices": {
+      "A": "Physical",
+      "B": "Data link",
+      "C": "Application",
+      "D": "Network"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-052",
+    "prompt": "What is the common name for a TCP protocol data unit?",
+    "choices": {
+      "A": "Frame",
+      "B": "Bit",
+      "C": "DNS record",
+      "D": "Segment"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-053",
+    "prompt": "What is the common name for an Ethernet protocol data unit?",
+    "choices": {
+      "A": "Frame",
+      "B": "TCP segment",
+      "C": "Process",
+      "D": "Socket handle"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-054",
+    "prompt": "What does encapsulation do when sending data down a protocol stack?",
+    "choices": {
+      "A": "Deletes all headers",
+      "B": "Adds protocol control information",
+      "C": "Sorts packets alphabetically",
+      "D": "Converts every address to a hostname"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-055",
+    "prompt": "What device forwards IP packets between networks?",
+    "choices": {
+      "A": "Repeater",
+      "B": "Passive cable",
+      "C": "Router",
+      "D": "Keyboard"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-056",
+    "prompt": "What address does a typical Ethernet switch use to forward a frame?",
+    "choices": {
+      "A": "Destination email address",
+      "B": "TCP sequence number",
+      "C": "DNS query ID",
+      "D": "Destination MAC address"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-057",
+    "prompt": "How does an Ethernet switch typically learn source locations?",
+    "choices": {
+      "A": "Observes source MAC addresses on incoming ports",
+      "B": "Queries every DNS server",
+      "C": "Reads email headers",
+      "D": "Counts TCP retransmissions"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-058",
+    "prompt": "What is a default gateway used for?",
+    "choices": {
+      "A": "Storing browser passwords",
+      "B": "Forwarding traffic beyond the local subnet",
+      "C": "Naming local files",
+      "D": "Allocating CPU time"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-059",
+    "prompt": "What does NAT commonly translate?",
+    "choices": {
+      "A": "Domain name spellings",
+      "B": "Application source code",
+      "C": "IP addresses",
+      "D": "File permissions"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-060",
+    "prompt": "What distinguishes a hub from a typical Ethernet switch?",
+    "choices": {
+      "A": "A hub routes by IP prefix",
+      "B": "A hub encrypts all frames",
+      "C": "A hub serves DNS zones",
+      "D": "A hub repeats incoming signals to other ports"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-061",
+    "prompt": "What is the purpose of a VLAN?",
+    "choices": {
+      "A": "Logically separate layer-two broadcast domains",
+      "B": "Increase the length of an IPv4 address",
+      "C": "Replace all TCP ports",
+      "D": "Compress DNS names"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-062",
+    "prompt": "What does an Ethernet frame's FCS help detect?",
+    "choices": {
+      "A": "The user's password",
+      "B": "Transmission errors",
+      "C": "The best IP route",
+      "D": "The remote process ID"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-063",
+    "prompt": "What is a broadcast transmission intended to reach?",
+    "choices": {
+      "A": "Exactly one chosen host",
+      "B": "Only the sending process",
+      "C": "All hosts in its broadcast domain",
+      "D": "Only an authoritative DNS server"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-064",
+    "prompt": "What is a unicast transmission intended to reach?",
+    "choices": {
+      "A": "Every Internet host",
+      "B": "All multicast groups",
+      "C": "Every subnet router",
+      "D": "One destination"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-065",
+    "prompt": "What is multicast designed to deliver to?",
+    "choices": {
+      "A": "Members of a destination group",
+      "B": "Exactly every host",
+      "C": "Only the sender",
+      "D": "Every DNS cache"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-066",
+    "prompt": "What does MTU specify?",
+    "choices": {
+      "A": "Maximum number of users",
+      "B": "Largest packet size a link can carry without fragmentation at that layer",
+      "C": "Minimum TCP port",
+      "D": "Maximum DNS name cache age"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-067",
+    "prompt": "What does a router do to the IPv4 TTL when forwarding normally?",
+    "choices": {
+      "A": "Doubles it",
+      "B": "Resets it to zero for every packet",
+      "C": "Decrements it",
+      "D": "Converts it to a port number"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-068",
+    "prompt": "Why does IP use TTL or a hop limit?",
+    "choices": {
+      "A": "To guarantee delivery",
+      "B": "To encrypt payloads",
+      "C": "To assign hostnames",
+      "D": "To limit how long packets can loop"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-069",
+    "prompt": "What is a routing table used for?",
+    "choices": {
+      "A": "Selecting a next hop or outgoing interface",
+      "B": "Storing web cookies",
+      "C": "Assigning process IDs",
+      "D": "Grading quiz answers"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-070",
+    "prompt": "Which route is preferred when matching destination prefixes of different lengths?",
+    "choices": {
+      "A": "The shortest matching prefix",
+      "B": "The longest matching prefix",
+      "C": "The alphabetically first hostname",
+      "D": "The route with the largest port number"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-071",
+    "prompt": "Which message order establishes a normal TCP connection?",
+    "choices": {
+      "A": "ACK, FIN, SYN",
+      "B": "FIN, ACK, FIN",
+      "C": "SYN, SYN-ACK, ACK",
+      "D": "RST, FIN, ACK"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-072",
+    "prompt": "What does a TCP acknowledgment number normally indicate?",
+    "choices": {
+      "A": "The sender's MAC address",
+      "B": "The destination DNS zone",
+      "C": "The total number of routers",
+      "D": "The next byte expected"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-073",
+    "prompt": "What do TCP sequence numbers identify?",
+    "choices": {
+      "A": "Positions in the byte stream",
+      "B": "Ethernet switch ports",
+      "C": "DNS record types",
+      "D": "IPv6 prefix lengths"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-074",
+    "prompt": "What does TCP flow control protect against?",
+    "choices": {
+      "A": "Expired DNS names",
+      "B": "Overwhelming the receiver's buffer",
+      "C": "Weak passwords",
+      "D": "Duplicate MAC manufacturers"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-075",
+    "prompt": "What does TCP congestion control respond to?",
+    "choices": {
+      "A": "The spelling of hostnames",
+      "B": "User account permissions",
+      "C": "Limited capacity along the network path",
+      "D": "The number of email folders"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-076",
+    "prompt": "Which TCP flag normally signals an orderly end of a sender's byte stream?",
+    "choices": {
+      "A": "SYN",
+      "B": "URG",
+      "C": "PSH",
+      "D": "FIN"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-077",
+    "prompt": "Which TCP flag can abruptly reset a connection?",
+    "choices": {
+      "A": "RST",
+      "B": "SYN",
+      "C": "FIN",
+      "D": "PSH"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-078",
+    "prompt": "What does a TCP retransmission do?",
+    "choices": {
+      "A": "Creates a new MAC address",
+      "B": "Sends data again after suspected loss",
+      "C": "Changes DNS authority",
+      "D": "Deletes the receiver's buffer"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-079",
+    "prompt": "Does TCP preserve application message boundaries?",
+    "choices": {
+      "A": "Yes, one message per write is guaranteed",
+      "B": "Yes, one message per packet is guaranteed",
+      "C": "No, applications must frame messages",
+      "D": "Only when using port 80"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-080",
+    "prompt": "How does UDP treat separate application datagrams?",
+    "choices": {
+      "A": "Merges them into a byte stream",
+      "B": "Always sorts them by content",
+      "C": "Always retransmits missing datagrams",
+      "D": "Preserves their boundaries"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-081",
+    "prompt": "What does a transport port help identify?",
+    "choices": {
+      "A": "An application endpoint on a host",
+      "B": "A cable's physical length",
+      "C": "A DNS zone owner",
+      "D": "A router's manufacturer"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-082",
+    "prompt": "Which tuple commonly identifies an established TCP connection?",
+    "choices": {
+      "A": "Only the destination MAC address",
+      "B": "Source IP, source port, destination IP, destination port",
+      "C": "Only the username",
+      "D": "Only the DNS record type"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-083",
+    "prompt": "What is latency?",
+    "choices": {
+      "A": "Maximum file count",
+      "B": "Number of configured interfaces",
+      "C": "Time taken for an operation or communication",
+      "D": "Amount of disk storage"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-084",
+    "prompt": "What is throughput?",
+    "choices": {
+      "A": "Number of bits in an IPv4 address",
+      "B": "Length of a hostname",
+      "C": "Count of CPU cores",
+      "D": "Rate at which data is successfully transferred"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-085",
+    "prompt": "What is packet loss?",
+    "choices": {
+      "A": "Packets failing to reach their destination",
+      "B": "Packets containing only lowercase letters",
+      "C": "Packets sharing a port number",
+      "D": "Packets using IPv6"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-086",
+    "prompt": "What is jitter in networking?",
+    "choices": {
+      "A": "A DNS record type",
+      "B": "Variation in packet delay",
+      "C": "A TCP flag",
+      "D": "An Ethernet address format"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-087",
+    "prompt": "What does RTT measure?",
+    "choices": {
+      "A": "Only packet size",
+      "B": "Only link capacity",
+      "C": "Time for a round trip",
+      "D": "Number of routing prefixes"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-088",
+    "prompt": "What is serialization delay?",
+    "choices": {
+      "A": "Time to resolve a hostname",
+      "B": "Time to write a report",
+      "C": "Time to assign a username",
+      "D": "Time to place a packet's bits onto a link"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-089",
+    "prompt": "What is propagation delay?",
+    "choices": {
+      "A": "Time for a signal to travel through a medium",
+      "B": "Time to encrypt a file",
+      "C": "Time to allocate a port",
+      "D": "Time to parse a URL"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-090",
+    "prompt": "What does the ping utility commonly send?",
+    "choices": {
+      "A": "SMTP mail messages",
+      "B": "ICMP echo requests",
+      "C": "ARP replies to remote networks",
+      "D": "HTTP redirects"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-091",
+    "prompt": "What does traceroute help discover?",
+    "choices": {
+      "A": "All user passwords",
+      "B": "Every open file",
+      "C": "Routers along a network path",
+      "D": "All DNS zones"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-092",
+    "prompt": "Which HTTP method conventionally retrieves a representation?",
+    "choices": {
+      "A": "POST",
+      "B": "DELETE",
+      "C": "PATCH",
+      "D": "GET"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-093",
+    "prompt": "Which HTTP status code indicates success for a typical GET request?",
+    "choices": {
+      "A": "200",
+      "B": "404",
+      "C": "500",
+      "D": "403"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-094",
+    "prompt": "Which HTTP status code means the requested resource was not found?",
+    "choices": {
+      "A": "200",
+      "B": "404",
+      "C": "201",
+      "D": "204"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-095",
+    "prompt": "Which HTTP status code indicates a conflict with current resource state?",
+    "choices": {
+      "A": "200",
+      "B": "301",
+      "C": "409",
+      "D": "204"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-096",
+    "prompt": "Which HTTP status code indicates the server refuses access to a resource?",
+    "choices": {
+      "A": "200",
+      "B": "201",
+      "C": "304",
+      "D": "403"
+    },
+    "correct_choice": "D"
+  },
+  {
+    "id": "net-097",
+    "prompt": "What does a JSON object consist of?",
+    "choices": {
+      "A": "Name-value pairs",
+      "B": "Only raw machine instructions",
+      "C": "Only unlabelled binary packets",
+      "D": "Only image pixels"
+    },
+    "correct_choice": "A"
+  },
+  {
+    "id": "net-098",
+    "prompt": "Which JSON value represents absence of a value?",
+    "choices": {
+      "A": "None",
+      "B": "null",
+      "C": "undefined",
+      "D": "NaN"
+    },
+    "correct_choice": "B"
+  },
+  {
+    "id": "net-099",
+    "prompt": "Why should a server use a monotonic clock for elapsed-time deadlines?",
+    "choices": {
+      "A": "It always returns a calendar date",
+      "B": "It automatically synchronizes all clients",
+      "C": "It is unaffected by wall-clock adjustments",
+      "D": "It prevents packet loss"
+    },
+    "correct_choice": "C"
+  },
+  {
+    "id": "net-100",
+    "prompt": "Why protect a shared buzzer decision with a lock?",
+    "choices": {
+      "A": "It encrypts the question",
+      "B": "It guarantees zero latency",
+      "C": "It replaces the need for timers",
+      "D": "Only one competing claim can update the state at a time"
+    },
+    "correct_choice": "D"
+  }
+]
