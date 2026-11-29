@@ -1,0 +1,435 @@
+{
+  "routes": [
+    {
+      "call": "create",
+      "args": [
+        "A",
+        1,
+        2
+      ],
+      "method": "POST",
+      "path": "/games",
+      "body": {
+        "username": "A",
+        "question_count": 1,
+        "max_players": 2
+      },
+      "response": {
+        "code": "ABC123",
+        "player_id": "a",
+        "token": "fixture-a"
+      },
+      "status": 201,
+      "authorization": null
+    },
+    {
+      "call": "join",
+      "args": [
+        " abc123 ",
+        "B"
+      ],
+      "method": "POST",
+      "path": "/games/ABC123/join",
+      "body": {
+        "username": "B"
+      },
+      "response": {
+        "code": "ABC123",
+        "player_id": "b",
+        "token": "fixture-b"
+      },
+      "status": 201,
+      "authorization": null
+    },
+    {
+      "call": "start",
+      "args": [],
+      "method": "POST",
+      "path": "/games/ABC123/start",
+      "body": {},
+      "response": {
+        "code": "ABC123",
+        "host_id": "a",
+        "players": [
+          {
+            "id": "a",
+            "username": "A",
+            "score": 0
+          },
+          {
+            "id": "b",
+            "username": "B",
+            "score": 0
+          }
+        ],
+        "question_count": 1,
+        "max_players": 2,
+        "phase": "countdown",
+        "revision": 2,
+        "round_id": 1,
+        "remaining_ms": 3000,
+        "question": null,
+        "winner_id": null,
+        "result": null
+      },
+      "status": 200,
+      "authorization": "Bearer fixture-a"
+    },
+    {
+      "call": "state",
+      "args": [],
+      "method": "GET",
+      "path": "/games/ABC123/state",
+      "body": null,
+      "response": {
+        "code": "ABC123",
+        "host_id": "a",
+        "players": [
+          {
+            "id": "a",
+            "username": "A",
+            "score": 0
+          },
+          {
+            "id": "b",
+            "username": "B",
+            "score": 0
+          }
+        ],
+        "question_count": 1,
+        "max_players": 2,
+        "phase": "open",
+        "revision": 3,
+        "round_id": 1,
+        "remaining_ms": 10000,
+        "question": {
+          "id": "net-001",
+          "prompt": "Which transport protocol provides an ordered byte stream?",
+          "choices": {
+            "A": "UDP",
+            "B": "TCP",
+            "C": "IP",
+            "D": "ICMP"
+          }
+        },
+        "winner_id": null,
+        "result": null
+      },
+      "status": 200,
+      "authorization": "Bearer fixture-a"
+    },
+    {
+      "call": "buzz",
+      "args": [
+        1
+      ],
+      "method": "POST",
+      "path": "/games/ABC123/buzz",
+      "body": {
+        "round_id": 1
+      },
+      "response": {
+        "code": "ABC123",
+        "host_id": "a",
+        "players": [
+          {
+            "id": "a",
+            "username": "A",
+            "score": 0
+          },
+          {
+            "id": "b",
+            "username": "B",
+            "score": 0
+          }
+        ],
+        "question_count": 1,
+        "max_players": 2,
+        "phase": "answering",
+        "revision": 4,
+        "round_id": 1,
+        "remaining_ms": 10000,
+        "question": {
+          "id": "net-001",
+          "prompt": "Which transport protocol provides an ordered byte stream?",
+          "choices": {
+            "A": "UDP",
+            "B": "TCP",
+            "C": "IP",
+            "D": "ICMP"
+          }
+        },
+        "winner_id": "a",
+        "result": null
+      },
+      "status": 200,
+      "authorization": "Bearer fixture-a"
+    },
+    {
+      "call": "answer",
+      "args": [
+        1,
+        "b"
+      ],
+      "method": "POST",
+      "path": "/games/ABC123/answer",
+      "body": {
+        "round_id": 1,
+        "choice": "B"
+      },
+      "response": {
+        "code": "ABC123",
+        "host_id": "a",
+        "players": [
+          {
+            "id": "a",
+            "username": "A",
+            "score": 1
+          },
+          {
+            "id": "b",
+            "username": "B",
+            "score": 0
+          }
+        ],
+        "question_count": 1,
+        "max_players": 2,
+        "phase": "reveal",
+        "revision": 5,
+        "round_id": 1,
+        "remaining_ms": 3000,
+        "question": {
+          "id": "net-001",
+          "prompt": "Which transport protocol provides an ordered byte stream?",
+          "choices": {
+            "A": "UDP",
+            "B": "TCP",
+            "C": "IP",
+            "D": "ICMP"
+          }
+        },
+        "winner_id": "a",
+        "result": {
+          "outcome": "correct",
+          "correct_choice": "B",
+          "delta": 1
+        }
+      },
+      "status": 200,
+      "authorization": "Bearer fixture-a"
+    },
+    {
+      "call": "leaderboard",
+      "args": [],
+      "method": "GET",
+      "path": "/games/ABC123/leaderboard",
+      "body": null,
+      "response": {
+        "final": true,
+        "rows": [
+          {
+            "rank": 1,
+            "player_id": "a",
+            "username": "A",
+            "score": 1
+          },
+          {
+            "rank": 2,
+            "player_id": "b",
+            "username": "B",
+            "score": 0
+          }
+        ]
+      },
+      "status": 200,
+      "authorization": "Bearer fixture-a"
+    }
+  ],
+  "phases": [
+    {
+      "code": "ABC123",
+      "host_id": "a",
+      "players": [
+        {
+          "id": "a",
+          "username": "A",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "username": "B",
+          "score": 0
+        }
+      ],
+      "question_count": 1,
+      "max_players": 2,
+      "phase": "lobby",
+      "revision": 1,
+      "round_id": null,
+      "remaining_ms": null,
+      "question": null,
+      "winner_id": null,
+      "result": null
+    },
+    {
+      "code": "ABC123",
+      "host_id": "a",
+      "players": [
+        {
+          "id": "a",
+          "username": "A",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "username": "B",
+          "score": 0
+        }
+      ],
+      "question_count": 1,
+      "max_players": 2,
+      "phase": "countdown",
+      "revision": 2,
+      "round_id": 1,
+      "remaining_ms": 3000,
+      "question": null,
+      "winner_id": null,
+      "result": null
+    },
+    {
+      "code": "ABC123",
+      "host_id": "a",
+      "players": [
+        {
+          "id": "a",
+          "username": "A",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "username": "B",
+          "score": 0
+        }
+      ],
+      "question_count": 1,
+      "max_players": 2,
+      "phase": "open",
+      "revision": 3,
+      "round_id": 1,
+      "remaining_ms": 10000,
+      "question": {
+        "id": "net-001",
+        "prompt": "Which transport protocol provides an ordered byte stream?",
+        "choices": {
+          "A": "UDP",
+          "B": "TCP",
+          "C": "IP",
+          "D": "ICMP"
+        }
+      },
+      "winner_id": null,
+      "result": null
+    },
+    {
+      "code": "ABC123",
+      "host_id": "a",
+      "players": [
+        {
+          "id": "a",
+          "username": "A",
+          "score": 0
+        },
+        {
+          "id": "b",
+          "username": "B",
+          "score": 0
+        }
+      ],
+      "question_count": 1,
+      "max_players": 2,
+      "phase": "answering",
+      "revision": 4,
+      "round_id": 1,
+      "remaining_ms": 10000,
+      "question": {
+        "id": "net-001",
+        "prompt": "Which transport protocol provides an ordered byte stream?",
+        "choices": {
+          "A": "UDP",
+          "B": "TCP",
+          "C": "IP",
+          "D": "ICMP"
+        }
+      },
+      "winner_id": "a",
+      "result": null
+    },
+    {
+      "code": "ABC123",
+      "host_id": "a",
+      "players": [
+        {
+          "id": "a",
+          "username": "A",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "username": "B",
+          "score": 0
+        }
+      ],
+      "question_count": 1,
+      "max_players": 2,
+      "phase": "reveal",
+      "revision": 5,
+      "round_id": 1,
+      "remaining_ms": 3000,
+      "question": {
+        "id": "net-001",
+        "prompt": "Which transport protocol provides an ordered byte stream?",
+        "choices": {
+          "A": "UDP",
+          "B": "TCP",
+          "C": "IP",
+          "D": "ICMP"
+        }
+      },
+      "winner_id": "a",
+      "result": {
+        "outcome": "correct",
+        "correct_choice": "B",
+        "delta": 1
+      }
+    },
+    {
+      "code": "ABC123",
+      "host_id": "a",
+      "players": [
+        {
+          "id": "a",
+          "username": "A",
+          "score": 1
+        },
+        {
+          "id": "b",
+          "username": "B",
+          "score": 0
+        }
+      ],
+      "question_count": 1,
+      "max_players": 2,
+      "phase": "finished",
+      "revision": 6,
+      "round_id": 1,
+      "remaining_ms": null,
+      "question": null,
+      "winner_id": "a",
+      "result": {
+        "outcome": "correct",
+        "correct_choice": "B",
+        "delta": 1
+      }
+    }
+  ]
+}
