@@ -1,0 +1,26 @@
+Python 3.11.18 | real HTTP against http://127.0.0.1:8000 | 20 trials
+race 01: A 409 2.85 ms | B 200 2.71 ms | winner B | boards match
+race 02: A 200 2.46 ms | B 409 3.07 ms | winner A | boards match
+race 03: A 409 3.39 ms | B 200 2.38 ms | winner B | boards match
+race 04: A 409 30.60 ms | B 200 30.37 ms | winner B | boards match
+race 05: A 200 2.45 ms | B 409 3.17 ms | winner A | boards match
+race 06: A 409 3.28 ms | B 200 3.47 ms | winner B | boards match
+race 07: A 409 4.46 ms | B 200 4.36 ms | winner B | boards match
+race 08: A 409 2.05 ms | B 200 2.05 ms | winner B | boards match
+race 09: A 409 2.45 ms | B 200 1.65 ms | winner B | boards match
+race 10: A 409 3.36 ms | B 200 2.85 ms | winner B | boards match
+race 11: A 200 2.69 ms | B 409 3.48 ms | winner A | boards match
+race 12: A 200 1.98 ms | B 409 2.57 ms | winner A | boards match
+race 13: A 409 2.77 ms | B 200 2.27 ms | winner B | boards match
+race 14: A 409 2.10 ms | B 200 1.91 ms | winner B | boards match
+race 15: A 409 2.85 ms | B 200 2.72 ms | winner B | boards match
+race 16: A 409 5.59 ms | B 200 5.36 ms | winner B | boards match
+race 17: A 200 2.23 ms | B 409 2.89 ms | winner A | boards match
+race 18: A 409 2.17 ms | B 200 2.02 ms | winner B | boards match
+race 19: A 409 2.29 ms | B 200 2.29 ms | winner B | boards match
+race 20: A 409 2.06 ms | B 200 1.90 ms | winner B | boards match
+winner stopped sending requests: B observed timeout after 10.04 s, A score 1 -> 0
+single winner: 20/20 | HTTP 200: 20 | HTTP 409: 20
+buzz RTT ms (40 requests): min 1.65, median 2.70, p95 5.59, max 30.60
+both final boards match after original-token reconnect: [('A', 0, 1), ('B', -1, 2)]
+duplicate answer and stale buzz: 409; no score or revision change
