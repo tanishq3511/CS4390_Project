@@ -6,6 +6,8 @@ from run import ApiError, race, wait_state
 
 
 class Buzz:
+    """script one buzz decision so the checker can be tested against two accepted claims."""
+
     def __init__(self, player_id, status):
         self.player_id = player_id
         self.status = status
@@ -29,6 +31,8 @@ def test_race_rejects_two_winners():
 
 
 class State:
+    """vary winner and timer independently to distinguish divergence from elapsed time."""
+
     def __init__(self, winner, remaining):
         self.winner = winner
         self.remaining = remaining

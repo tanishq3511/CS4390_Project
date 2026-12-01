@@ -10,6 +10,8 @@ from client.menu import run_cli
 
 
 class ApiError(Exception):
+    """mirror transport error fields so recovery tests need no network failures."""
+
     def __init__(self, status: int | None, message: str = "request failed") -> None:
         super().__init__(message)
         self.status = status
@@ -18,6 +20,8 @@ class ApiError(Exception):
 
 
 class FakeAPI:
+    """script state and failures while recording moves to expose unintended retries."""
+
     def __init__(self, snapshots: list[dict], player_id: str = "p1") -> None:
         self.snapshots = queue.Queue()
         for snapshot in snapshots:
@@ -70,6 +74,8 @@ class FakeAPI:
 
 
 class Keys:
+    """release a key only after its prompt is shown, matching a player's visible phase."""
+
     def __init__(self, output: list[str], *steps: tuple[str, str]) -> None:
         self.output = output
         self.steps = list(steps)
@@ -122,6 +128,8 @@ def snapshot(
 
 
 class FastClock:
+    """advance poll scheduling quickly while yielding time to the real worker thread."""
+
     def __init__(self) -> None:
         self.value = 0.0
 
@@ -226,6 +234,8 @@ def test_phase_change_discards_key_captured_for_old_round() -> None:
     )
 
     class TransitionKeys:
+        """release old-screen input after a newer snapshot arrives to expose stale moves."""
+
         def __init__(self) -> None:
             self.output: list[str] = []
             self.sent = False

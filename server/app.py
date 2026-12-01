@@ -16,7 +16,7 @@ every route after create/join needs 'authorization: bearer <token>'.
 errors are always {error, message}: 401 bad token, 403 wrong player,
 404 unknown room, 409 conflict or stale action, 422 invalid input.
 
-why polling http instead of sockets: terminals only need the shared state a
+why polling http instead of a persistent push channel: terminals need the state a
 few times a second, http is easy to test, and because the server checks its
 own monotonic clock on every request, a late or slow client can never stretch
 a round. the revision number in each snapshot lets clients ignore stale data.
@@ -184,18 +184,21 @@ def create_app(engine=None, quiz=None, clock: Callable[[], float] = time.monoton
 
     @app.post("/games", status_code=201)
     def create_game(payload: dict = Body(...)):
+        """return private credentials to the creator, never in public state messages."""
         room, player_id, token = registry.create(
             payload.get("username"), payload.get("question_count"), payload.get("max_players"))
         return {"code": room.code, "player_id": player_id, "token": token}
 
     @app.post("/games/{code}/join", status_code=201)
     def join_game(code: str, payload: dict = Body(...)):
+        """return a distinct player session after the registry atomically admits a guest."""
         room, player_id, token = registry.join(code, payload.get("username"))
         return {"code": room.code, "player_id": player_id, "token": token}
 
     @app.post("/games/{code}/start")
     def start_game(code: str, payload: dict | None = Body(default=None),
                    authorization: str | None = Header(default=None)):
+        """let only the host freeze the roster and select a deck for this room."""
         def action(room: Room, player_id: str, now: float):
             state = room.state
             # check host, phase and roster before drawing, so a rejected start
@@ -215,6 +218,7 @@ def create_app(engine=None, quiz=None, clock: Callable[[], float] = time.monoton
     @app.post("/games/{code}/buzz")
     def buzz(code: str, payload: dict = Body(...),
              authorization: str | None = Header(default=None)):
+        """use round_id to reject delayed claims and log the server's decision time."""
         round_id = _require_int(payload, "round_id")
 
         def action(room: Room, player_id: str, now: float):
@@ -237,6 +241,7 @@ def create_app(engine=None, quiz=None, clock: Callable[[], float] = time.monoton
     @app.post("/games/{code}/answer")
     def answer(code: str, payload: dict = Body(...),
                authorization: str | None = Header(default=None)):
+        """route {round_id, choice} to the engine so only its winner can change scores."""
         round_id = _require_int(payload, "round_id")
         # only the type is checked here; the engine rejects anything but a-d
         # with 422 after its own 409/403 checks, keeping the contract's order
@@ -250,11 +255,13 @@ def create_app(engine=None, quiz=None, clock: Callable[[], float] = time.monoton
 
     @app.get("/games/{code}/state")
     def state(code: str, authorization: str | None = Header(default=None)):
+        """return one locked snapshot with public player ids, never bearer tokens."""
         return _with_room(code, authorization,
                           lambda room, _pid, now: peers.engine.snapshot(room.state, now))
 
     @app.get("/games/{code}/leaderboard")
     def leaderboard(code: str, authorization: str | None = Header(default=None)):
+        """return {final, rows}; each row has rank, player_id, username and score."""
         def action(room: Room, _pid: str, now: float):
             # _with_room already advanced under the lock, so a late poll after
             # the last reveal sees finished standings, not a stale phase.

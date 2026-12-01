@@ -1,4 +1,10 @@
-"""player-facing game loop for a single authenticated client."""
+"""player-facing game loop for a single authenticated client.
+
+the main thread reads keys and renders snapshots; one worker serializes network
+calls through job/result queues. this keeps a slow response from blocking input
+and keeps the session's requests in order. revisions order shared state, while
+round/phase tags prevent a queued key from becoming a move in a later question.
+"""
 
 from __future__ import annotations
 
@@ -44,6 +50,7 @@ class TerminalKeys:
         self._stream = stream
         self._terminal_state = None
         if self._stream.isatty():
+            # cbreak delivers answer letters immediately rather than waiting for enter.
             self._terminal_state = termios.tcgetattr(self._stream.fileno())
             tty.setcbreak(self._stream.fileno())
 
@@ -88,9 +95,11 @@ class _NetworkWorker:
         return result.value
 
     def close(self) -> None:
+        """queue a sentinel so the worker exits after already submitted requests."""
         self.jobs.put(_STOP)
 
     def _run(self) -> None:
+        """return failures as labeled results so the main thread can reconcile state."""
         while True:
             job = self.jobs.get()
             if job is _STOP:
@@ -211,7 +220,13 @@ def run_game(
     sleep: Callable[[float], None] = time.sleep,
     _network_worker: _NetworkWorker | None = None,
 ) -> None:
-    """poll snapshots and submit only keys that still match the displayed phase."""
+    """poll snapshots and submit only keys that still match the displayed phase.
+
+    one poll and one action may be pending; flags avoid filling the worker queue.
+    used_moves records (round_id, action) pairs to suppress repeated keypresses.
+    after a conflict or lost reply, reconciliation blocks uncertain input until a
+    state poll establishes what the server accepted. it does not replay the move.
+    """
     keys = key_source or TerminalKeys()
     worker = _network_worker or _NetworkWorker(api)
     owns_worker = _network_worker is None
@@ -311,6 +326,7 @@ def run_game(
                 phase = snapshot.get("phase")
                 if phase == "finished":
                     if not leaderboard_requested:
+                        # fetch ranks once instead of inferring them from a partial display.
                         leaderboard_requested = True
                         worker.submit("leaderboard", api.leaderboard)
 
@@ -330,6 +346,7 @@ def run_game(
                     event.phase != snapshot.get("phase")
                     or event.round_id != snapshot.get("round_id")
                 ):
+                    # discard input captured before recovery or for an expired screen.
                     continue
                 phase = snapshot.get("phase")
                 round_id = snapshot.get("round_id")

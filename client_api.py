@@ -2,6 +2,10 @@
 
 each call owns a connection; credentials stay on this instance so two players
 never share a token and a disconnected player can resume with the same session.
+
+post bodies are json objects; get requests carry no body. authenticated actions
+send a bearer token, while create/join return {code, player_id, token}. state
+responses remain decoded dictionaries so this transport never decides game rules.
 """
 
 from __future__ import annotations
@@ -13,7 +17,11 @@ from urllib.parse import quote, urlsplit
 
 
 class ApiError(Exception):
-    """retain the server's status and error fields for the terminal to reconcile."""
+    """retain the server's status and error fields for the terminal to reconcile.
+
+    code and message come from {error, message}; status is none on network failure
+    because a missing reply cannot establish whether the server accepted a move.
+    """
 
     def __init__(self, status: int | None, code: str, message: str) -> None:
         super().__init__(message)
@@ -55,20 +63,25 @@ class GameAPI:
         return self._session(f"/games/{code}/join", {"username": username})
 
     def start(self) -> dict:
+        """ask the server to authorize the host and start; do not advance locally."""
         return self._action("POST", "start", {})
 
     def state(self) -> dict:
+        """poll authoritative state, including after an uncertain action response."""
         return self._action("GET", "state")
 
     def buzz(self, round_id: int) -> dict:
+        """identify the displayed round so a delayed claim cannot win a later one."""
         return self._action("POST", "buzz", {"round_id": round_id})
 
     def answer(self, round_id: int, choice: str) -> dict:
+        """send a choice, leaving winner authorization and scoring to the server."""
         return self._action("POST", "answer", {
             "round_id": round_id, "choice": choice.upper(),
         })
 
     def leaderboard(self) -> dict:
+        """retrieve server-assigned ranks so clients do not disagree about ties."""
         return self._action("GET", "leaderboard")
 
     def _session(self, path: str, body: dict) -> dict:

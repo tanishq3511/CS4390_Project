@@ -86,6 +86,8 @@ class FakeEngine:
 
 
 class FakeQuiz:
+    """record deck draws so rejected starts cannot silently consume questions."""
+
     def __init__(self):
         self.draws = []
 
@@ -107,6 +109,8 @@ class FakeQuiz:
 
 
 class FakeClock:
+    """supply explicit server time so handler tests never depend on wall-clock delays."""
+
     def __init__(self):
         self.t = 100.0
 

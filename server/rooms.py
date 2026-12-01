@@ -125,11 +125,11 @@ def normalize_code(raw: str) -> str:
 
 
 class Registry:
-    """process-wide map of room code -> Room.
+    """process-wide map of room code -> room.
 
     the registry lock only protects the dict itself (creating codes and looking
-    rooms up). it is never held while a room lock is taken for game work, so a
-    slow request in one room cannot block another room.
+    rooms up) and publishing a newly initialized room. existing-room work releases
+    it before taking the room lock, so game actions do not serialize all rooms.
     """
 
     def __init__(self):
