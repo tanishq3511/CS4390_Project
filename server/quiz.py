@@ -1,4 +1,9 @@
-"""load the offline bank, hide answer keys, and rank players without changing them."""
+"""load the offline bank, hide answer keys, and rank players without changing them.
+
+the json array stores {id, prompt, choices, correct_choice} for each question.
+choices maps uppercase a-d to text; correct_choice names one of those keys.
+the validated bank stays private, while draws and public messages return copies.
+"""
 
 from copy import deepcopy
 import json
@@ -15,6 +20,7 @@ def _validate_bank(items: list[dict]) -> None:
     if not isinstance(items, list) or not items:
         raise ValueError("question bank must be a nonempty array")
     seen = set()
+    # a set detects duplicate ids without comparing every pair of questions.
     for item in items:
         if not isinstance(item, dict) or set(item) != {
             "id", "prompt", "choices", "correct_choice"
@@ -78,6 +84,7 @@ def standings(players: list[dict]) -> list[dict]:
     rows = []
     previous_score = None
     rank = 0
+    # alphabetical order makes ties display consistently without breaking shared rank.
     for position, player in enumerate(
         sorted(players, key=lambda player: (-player["score"], player["username"].casefold())),
         start=1,

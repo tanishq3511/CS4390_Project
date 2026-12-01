@@ -20,6 +20,7 @@ class Terminal:
     """send actual terminal keystrokes and wait for freshly rendered output."""
 
     def __init__(self, url):
+        # a pseudo-terminal exercises real cbreak input, unlike a pipe or fake key source.
         self.master, slave = pty.openpty()
         try:
             self.proc = subprocess.Popen(
@@ -35,6 +36,7 @@ class Terminal:
         os.write(self.master, value.encode())
 
     def expect(self, pattern, timeout=15):
+        """consume only fresh output so an earlier phase cannot satisfy a later check."""
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             match = re.search(pattern, self.buffer[self.cursor:])
@@ -66,6 +68,7 @@ class Terminal:
 
 
 def test_two_terminals_finish_one_round():
+    """prove rendered winner/result/standings survive the real cli-to-server path."""
     # inherit a bound socket to avoid guessing or racing for a free port.
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))

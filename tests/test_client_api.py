@@ -24,6 +24,8 @@ def wire():
     gate = threading.Event()
 
     class Handler(BaseHTTPRequestHandler):
+        """capture bytes at the server boundary to verify the client's actual wire format."""
+
         def log_message(self, *_):
             pass
 

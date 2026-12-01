@@ -1,4 +1,11 @@
-"""exercise two independent players against a real server and log measured results."""
+"""exercise two independent players against a real server and log measured results.
+
+each race uses a fresh room and separate client credentials/connections. a barrier
+releases two requests together; acceptance requires one 200 and one 409, not a
+specific player winning. compare shared state at the same revision so a normal
+transition between polls cannot look like disagreement. exclude remaining_ms
+because the server computes that countdown separately for each request.
+"""
 
 from __future__ import annotations
 
@@ -13,6 +20,7 @@ from threading import Barrier
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+# direct script execution puts this directory on sys.path, not the repository root.
 sys.path.insert(0, str(ROOT))
 
 from client_api import ApiError, GameAPI
@@ -34,15 +42,18 @@ class MeasuredAPI(GameAPI):
 
 
 def require(condition, message):
+    """keep acceptance failures active even when python assertions are optimized out."""
     if not condition:
         raise AssertionError(message)
 
 
 def public_state(state):
+    """ignore only elapsed time; winner, result, scores and revision must still match."""
     return {key: value for key, value in state.items() if key != "remaining_ms"}
 
 
 def wait_state(players, phase, round_id, timeout=45):
+    """bound polling and retain the last replies so a stalled phase is diagnosable."""
     deadline = time.monotonic() + timeout
     last = []
     while time.monotonic() < deadline:
@@ -57,6 +68,7 @@ def wait_state(players, phase, round_id, timeout=45):
 
 
 def open_game(url, questions):
+    """use a fresh room and identities so earlier trials cannot influence this one."""
     a, b = (MeasuredAPI(url, timeout=2) for _ in range(2))
     a.create("A", questions, 2)
     b.join(a.code, "B")
@@ -67,10 +79,13 @@ def open_game(url, questions):
 
 
 def race(players, round_id):
+    """release independent connections together to exercise the server's room lock."""
     gate = Barrier(2, timeout=3)
 
     def send(player):
         gate.wait()
+        # time after the barrier: rtt includes transport, server work and client decoding.
+        # this measures the observed round trip, not one-way latency or keypress order.
         start = time.perf_counter()
         try:
             reply = player.buzz(round_id)
@@ -86,6 +101,7 @@ def race(players, round_id):
     require(statuses in ([200, 409], [409, 200]),
             f"expected one 200 and one 409, got {statuses!r}: {[r[3] for r in results]}")
     index = statuses.index(200)
+    # answer as the accepted player; completion order alone does not identify the winner.
     winner = players[index]
     require(results[index][2]["winner_id"] == winner.player_id, "wrong winner in buzz reply")
     require(results[1-index][3] == "phase_closed", "lost buzz did not close the phase")
@@ -93,6 +109,7 @@ def race(players, round_id):
 
 
 def expect_conflict(player, action, code):
+    """require the expected rejection instead of treating any server failure as success."""
     try:
         action()
     except ApiError as error:
@@ -103,16 +120,19 @@ def expect_conflict(player, action, code):
 
 
 def scores(state):
+    """compare by unique username so roster order cannot hide a score mismatch."""
     return {p["username"]: p["score"] for p in state["players"]}
 
 
 def check_reveal(state, outcome, delta, expected_scores):
+    """check both the announced outcome and its effect on the authoritative roster."""
     require((state["result"]["outcome"], state["result"]["delta"]) == (outcome, delta),
             f"unexpected reveal: {state['result']!r}")
     require(scores(state) == expected_scores, f"unexpected scores: {scores(state)!r}")
 
 
 def standings(players, expected):
+    """require identical final boards and expected ranks, not merely equal wrong scores."""
     boards = [player.leaderboard() for player in players]
     require(boards[0] == boards[1] and boards[0]["final"], f"bad final boards: {boards!r}")
     got = [(row["username"], row["score"], row["rank"]) for row in boards[0]["rows"]]
@@ -121,8 +141,10 @@ def standings(players, expected):
 
 
 def run(url, trials):
+    """separate race trials from controlled scoring, timeout and reconnect checks."""
     bank = json.loads((ROOT / "data/questions.json").read_text())
     answers = {q["id"]: q["correct_choice"] for q in bank}
+    # the checkout's private bank provides an oracle without leaking keys through the api.
     print(f"Python {platform.python_version()} | real HTTP against {url} | {trials} trials",
           flush=True)
     rtts = []
@@ -144,6 +166,7 @@ def run(url, trials):
               f"B {results[1][0]} {results[1][1]:.2f} ms | winner {winner_name} | boards match",
               flush=True)
 
+    # correct a, wrong b, timed-out a and no buzz isolate the four scoring outcomes.
     a, b = players = open_game(url, 4)
     opened = wait_state(players, "open", 1)
     a.buzz(1)
@@ -167,7 +190,7 @@ def run(url, trials):
     wait_state(players, "open", 3)
     a.buzz(3)
     wait_start = time.monotonic()
-    # GameAPI closes TCP after each request; A now sends nothing until the game ends.
+    # the client closes tcp after each request; player a now sends nothing until finish.
     timed_out = wait_state([b], "reveal", 3)
     require(timed_out["winner_id"] == a.player_id, "timeout did not retain A as winner")
     check_reveal(timed_out, "timeout", -1, {"A": 0, "B": -1})
@@ -182,6 +205,7 @@ def run(url, trials):
     resumed.code, resumed.player_id, resumed.token = a.code, a.player_id, a.token
     wait_state([resumed, b], "finished", 4)
     rows = standings([resumed, b], [("A", 0, 1), ("B", -1, 2)])
+    # nearest-rank p95 selects an observed sample; the median limits outlier influence.
     p95 = sorted(rtts)[max(0, (95 * len(rtts) + 99) // 100 - 1)]
     print(f"single winner: {trials}/{trials} | HTTP 200: {trials} | HTTP 409: {trials}")
     print(f"buzz RTT ms ({len(rtts)} requests): min {min(rtts):.2f}, "
